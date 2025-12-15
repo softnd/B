@@ -1,0 +1,27 @@
+#include "menu_system.h"
+#include <stdio.h>
+
+int main() {
+    MenuItem mainMenu[] = {
+        {"首页", ROLE_GUEST, showHomePage},
+        {"功能中心", ROLE_USER, showToolCenter},
+        {"个人中心", ROLE_USER, showUserCenter},
+        {"管理员控制台", ROLE_ADMIN, showAdminConsole}
+    };
+    int menuCount = sizeof(mainMenu) / sizeof(MenuItem);
+
+    userLogin();
+
+    int select = -1;
+    while (select != 0) {
+        renderMenu(mainMenu, menuCount);
+        printf("请选择菜单序号：");
+        while (scanf("%d", &select) != 1) {
+            while (getchar() != '\n');
+            printf("输入无效，请输入数字：");
+        }
+        handleMenuSelect(mainMenu, menuCount, select);
+    }
+
+    return 0;
+}
